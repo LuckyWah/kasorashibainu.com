@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kousuke Daki Cover photo gallery.">
+  <title>Gallery · Kousuke Daki Cover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
+  <script src="gallery.js" defer></script>
+  <script src="market-picker.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark product-brand" href="./" aria-label="Product home"><img src="../../assets/kousuke.png" alt=""><span>Kousuke Daki</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Main navigation"><a href="./" data-gallery-copy="home">Home</a><a href="gallery.html" aria-current="page" data-gallery-copy="gallery">Gallery</a><a href="purchase.html" data-gallery-copy="purchase">Purchase</a><a href="contact.html" data-gallery-copy="contact">Contact</a><a href="terms.html" data-gallery-copy="terms">Terms</a></nav>
+    <div class="language-picker"><label class="sr-only" for="language">Language</label><select id="language" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></div>
+  </header>
+
+  <main class="gallery-main">
+    <h1 data-gallery-copy="gallery">Gallery</h1>
+  </main>
+
+  <footer><a class="wordmark product-brand" href="./"><img src="../../assets/kousuke.png" alt=""><span>Kousuke Daki</span></a><p>© 2026 Kasora Software</p></footer>
+</body>
+</html>

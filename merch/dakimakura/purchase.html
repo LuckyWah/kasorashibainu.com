@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Purchase the Kousuke Daki Cover.">
+  <title>Purchase · Kousuke Daki Cover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
+  <script src="https://js.stripe.com/v3/" defer></script>
+  <script src="purchase.js" defer></script>
+  <script src="payments.js" defer></script>
+  <script src="checkout-messages.js" defer></script>
+  <script src="checkout.js" defer></script>
+  <script src="market-picker.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark product-brand" href="./" aria-label="Product home"><img src="../../assets/kousuke.png" alt=""><span>Kousuke Daki</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Main navigation"><a href="./" data-payment-copy="home">Home</a><a href="gallery.html" data-payment-copy="gallery">Gallery</a><a href="purchase.html" aria-current="page" data-payment-copy="purchase">Purchase</a><a href="contact.html" data-payment-copy="contact">Contact</a><a href="terms.html" data-purchase-copy="terms">Terms</a></nav>
+    <div class="language-picker"><label class="sr-only" for="language">Language</label><select id="language" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></div>
+  </header>
+
+  <main class="purchase-main">
+    <div class="purchase-heading"><h1 data-purchase-copy="kicker">Purchase</h1></div>
+    <div class="purchase-layout">
+      <form class="checkout-form" id="checkoutForm">
+        <h2 data-purchase-copy="shippingTitle">Shipping information</h2>
+        <div class="form-grid">
+          <div class="form-field"><label for="firstName" data-purchase-copy="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+          <div class="form-field"><label for="lastName" data-purchase-copy="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+          <div class="form-field full"><label for="email" data-purchase-copy="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-field full"><label for="phone" data-purchase-copy="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="form-field full"><label for="country" data-purchase-copy="country">Country or region</label><select id="country" name="country" autocomplete="country" required></select></div>
+          <div class="form-field full"><label for="address1" data-purchase-copy="address1">Address line 1</label><input id="address1" name="address1" autocomplete="address-line1" required></div>
+          <div class="form-field full"><label for="address2" data-purchase-copy="address2">Address line 2 (optional)</label><input id="address2" name="address2" autocomplete="address-line2"></div>
+          <div class="form-field"><label for="city" data-purchase-copy="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="form-field"><label for="region" data-purchase-copy="state">State / province / region</label><input id="region" name="region" autocomplete="address-level1" required></div>
+          <div class="form-field"><label for="postalCode" data-purchase-copy="postal">Postal code</label><input id="postalCode" name="postalCode" autocomplete="postal-code" required></div>
+          <div class="form-field"><label for="quantity" data-purchase-copy="quantity">Quantity</label><input id="quantity" name="quantity" type="number" value="1" min="1" step="1" inputmode="numeric" required></div>
+        </div>
+      </form>
+
+      <aside class="order-summary">
+        <h2 data-purchase-copy="summary">Your order</h2>
+        <div class="summary-product"><img src="../../assets/kousuke.png" alt=""><div><strong data-purchase-copy="productName">Kousuke Daki Cover</strong><br><span>160 × 50 cm</span></div></div>
+        <p class="cover-only-notice" data-purchase-copy="coverOnly">Cover only. Inner pillow is not included and must be purchased separately.</p>
+        <div class="summary-row"><span data-purchase-copy="product">Product</span><span id="subtotal">$65</span></div>
+        <div class="summary-row"><span data-purchase-copy="shipsFrom">Ships from</span><span data-purchase-copy="shippingOrigin">Tokyo, Japan</span></div>
+        <div class="summary-row"><span data-purchase-copy="shipping">Shipping</span><span id="shippingEstimate">—</span></div>
+        <div class="form-field"><label for="couponCode">Coupon code</label><div class="coupon-input-group"><input id="couponCode" name="couponCode" form="checkoutForm" autocomplete="off" maxlength="40" aria-describedby="couponStatus"><button id="applyCoupon" type="button">Apply</button></div><p id="couponStatus" role="status" aria-live="polite"></p></div>
+        <div class="summary-row" id="discountRow" hidden><span>Discount</span><span id="discountAmount"></span></div>
+        <div class="summary-row total"><span data-purchase-copy="total">Total</span><span id="total">$65 + shipping</span></div>
+        <label class="terms-check"><input id="acceptTerms" type="checkbox" required form="checkoutForm"><span><span data-purchase-copy="acceptBefore">I agree to the </span><a href="terms.html" data-purchase-copy="terms">Terms of Service</a><span data-purchase-copy="acceptAfter">.</span></span></label>
+
+        <div id="paymentOptions">
+        <button class="checkout-button" id="stripeCheckoutButton" type="submit" form="checkoutForm" data-checkout-copy="stripe">Pay with card</button>
+        <button class="checkout-button regional-payment" id="wechatPayButton" type="button" data-stripe-method="wechat_pay" hidden>WeChat Pay</button>
+        <button class="checkout-button regional-payment" id="alipayButton" type="button" data-stripe-method="alipay" hidden>Alipay</button>
+        <div class="payment-divider"><span data-checkout-copy="or">or</span></div>
+        <div id="paypalButtonContainer"></div>
+        </div>
+        <p class="checkout-status" id="checkoutStatus" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+  <footer><a class="wordmark product-brand" href="./"><img src="../../assets/kousuke.png" alt=""><span>Kousuke Daki</span></a><p>© 2026 Kasora Software</p></footer>
+</body>
+</html>
