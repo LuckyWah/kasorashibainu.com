@@ -8,7 +8,12 @@ es:{"productName": "Funda dakimakura de Kousuke", "coverOnly": "Solo incluye la 
 };
 let supportedCountries=[];
 const purchaseShippingOrigin={
-es:{"shipsFrom": "Enviado desde", "shippingOrigin": "Tokio, Japón"},en:{shipsFrom:"Ships from",shippingOrigin:"Tokyo, Japan"},ja:{shipsFrom:"発送元",shippingOrigin:"日本・東京"},ko:{shipsFrom:"발송지",shippingOrigin:"일본 도쿄"},"zh-Hant":{shipsFrom:"出貨地",shippingOrigin:"日本東京"},"zh-Hans":{shipsFrom:"发货地",shippingOrigin:"日本东京"}};
+es:{shipsFrom:"Enviado desde",shippingOrigin:"Tokio, Japón",madeInHongKong:"Fabricado en Hong Kong"},
+en:{shipsFrom:"Ships from",shippingOrigin:"Tokyo, Japan",madeInHongKong:"Made in Hong Kong"},
+ja:{shipsFrom:"発送元",shippingOrigin:"日本・東京",madeInHongKong:"香港製"},
+ko:{shipsFrom:"발송지",shippingOrigin:"일본 도쿄",madeInHongKong:"홍콩에서 제조"},
+"zh-Hant":{shipsFrom:"出貨地",shippingOrigin:"日本東京",madeInHongKong:"香港製造"},
+"zh-Hans":{shipsFrom:"发货地",shippingOrigin:"日本东京",madeInHongKong:"香港制造"}};
 Object.entries(purchaseShippingOrigin).forEach(([lang,words])=>Object.assign(purchaseCopy[lang],words));
 const addressFormats={
  US:{city:"City",region:"State",postal:"ZIP code",regionRequired:true,postalRequired:true},
