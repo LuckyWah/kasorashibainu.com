@@ -9,7 +9,15 @@ const shippingIntroCopy={
 es:"Selecciona el país de envío al comprar. Determina la disponibilidad, los requisitos de dirección y el coste del envío; puedes cambiar el idioma por separado.",en:"Choose your shipping country during purchase. It determines delivery availability, address requirements, and shipping cost; language can be changed independently.",ja:"購入時に配送先の国・地域を選択してください。配送の可否、住所形式、送料は配送先によって決まり、言語は個別に変更できます。",ko:"구매 시 배송 국가 또는 지역을 선택하세요. 배송 가능 여부, 주소 형식 및 배송비는 배송지에 따라 결정되며 언어는 별도로 변경할 수 있습니다.","zh-Hant":"請在購買時選擇配送國家或地區。配送可用性、地址格式與運費由配送地決定，語言可獨立切換。","zh-Hans":"请在购买时选择配送国家或地区。配送可用性、地址格式与运费由配送地决定，语言可独立切换。"};
 const shippingOriginCopy={
 es:{"shipsFrom": "Enviado desde", "shippingOrigin": "Tokio, Japón"},en:{shipsFrom:"Ships from",shippingOrigin:"Tokyo, Japan"},ja:{shipsFrom:"発送元",shippingOrigin:"日本・東京"},ko:{shipsFrom:"발송지",shippingOrigin:"일본 도쿄"},"zh-Hant":{shipsFrom:"出貨地",shippingOrigin:"日本東京"},"zh-Hans":{shipsFrom:"发货地",shippingOrigin:"日本东京"}};
-Object.entries(shippingOriginCopy).forEach(([lang,words])=>{Object.assign(copy[lang],words);copy[lang].shippingTitle=words.shippingOrigin;});
+const productNoticeCopy={
+  en:"Cover only. Inner pillow not included. Shipping estimated before payment.",
+  es:"Solo la funda. No incluye el relleno. El coste de envío se estima antes del pago.",
+  ja:"カバーのみ。抱き枕本体は付属しません。お支払い前に送料の目安をご確認いただけます。",
+  ko:"커버만 판매합니다. 베개 솜은 포함되지 않습니다. 결제 전에 예상 배송비를 확인할 수 있습니다.",
+  "zh-Hant":"僅含抱枕套，不含枕芯。付款前會顯示預估運費。",
+  "zh-Hans":"仅含抱枕套，不含枕芯。付款前会显示预估运费。"
+};
+Object.entries(shippingOriginCopy).forEach(([lang,words])=>{Object.assign(copy[lang],words);copy[lang].shippingTitle=words.shippingOrigin;copy[lang].productNotice=productNoticeCopy[lang];});
 const picker=document.querySelector("#language");
 function applyMarket(lang){const t=copy[lang]||copy.en;document.documentElement.lang=lang;picker.value=lang;document.querySelectorAll("[data-copy]").forEach(el=>{const value=el.dataset.copy==="shippingIntro"?shippingIntroCopy[lang]:t[el.dataset.copy];if(value!==undefined)el.innerHTML=value});document.title=t.productName}
 picker.addEventListener("change",e=>applyMarket(e.target.value));
