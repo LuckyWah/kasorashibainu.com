@@ -16,6 +16,10 @@ function checkoutLanguage(){return purchasePicker.value||localStorage.getItem("k
 function checkoutWords(){return checkoutCopy[checkoutLanguage()]||checkoutCopy.en;}
 function checkoutPayload(){const values=Object.fromEntries(new FormData(checkoutForm));return {...values,couponCode:appliedCoupon?.couponCode||"",quoteId:currentQuote?.quoteId||"",language:checkoutLanguage(),quantity:Number(values.quantity),acceptedTerms:document.querySelector("#acceptTerms").checked};}
 function couponMessage(text,state=""){couponStatus.textContent=text;couponStatus.dataset.state=state;}
+function showAppliedCoupon(){
+  const key=appliedCoupon.freeShipping?"free_order_coupon":"coupon_applied";
+  couponMessage(checkoutText(key,{percent:appliedCoupon.discountPercent}),"success");
+}
 function orderAmounts(){
   const count=Number(quantity.value),unitPrice=checkoutConfig?.productPrice?.amount||6500;
   const shipping=checkoutConfig?.shippingRates?.[countryPicker.value];
@@ -40,7 +44,7 @@ es:{"card": "Pagar con tarjeta", "wechat_pay": "Pagar con WeChat Pay", "alipay":
   "zh-Hant":{card:"信用卡付款",wechat_pay:"微信支付",alipay:"支付寶付款"},
   "zh-Hans":{card:"银行卡付款",wechat_pay:"微信支付",alipay:"支付宝付款"}
 };
-const freeOrderLabels={en:"Place order",es:"Realizar pedido",ja:"注文を確定",ko:"주문하기","zh-Hant":"確認訂單","zh-Hans":"确认订单"};
+const freeOrderLabels={en:"Place order",es:"Realizar pedido",ja:"注文を確定",ko:"주문하기","zh-Hant":"送出訂單","zh-Hans":"提交订单"};
 function renderPaymentMethods(){
   const freeOrder=appliedCoupon?.freeShipping;
   const methods=freeOrder?["card"]:(checkoutConfig?.paymentMethodsByCountry?.[countryPicker.value]||["card"]).filter(method=>method!=="paypal"||checkoutConfig?.paypalClientId);
@@ -62,7 +66,7 @@ function translateCheckout(){
   const words=checkoutWords();document.querySelectorAll("[data-checkout-copy]").forEach(el=>el.textContent=words[el.dataset.checkoutCopy]);
   document.querySelector('label[for="couponCode"]').textContent=checkoutText("coupon_label");
   applyCouponButton.textContent=checkoutText("apply");document.querySelector("#discountRow span").textContent=checkoutText("discount");
-  if(appliedCoupon)couponMessage(checkoutText("coupon_applied",{percent:appliedCoupon.discountPercent}),"success");
+  if(appliedCoupon)showAppliedCoupon();
   else if(couponStatus.dataset.state==="error")couponMessage("");
   checkoutStatus.textContent="";renderTotal();
 }
@@ -155,7 +159,7 @@ applyCouponButton.addEventListener("click",async()=>{
   try{const result=await api("/api/checkout/validate-coupon",{method:"POST",body:JSON.stringify({couponCode:code})});
     if(revision!==couponRevision)return;
     if(!result.valid)throw Object.assign(new Error(""),{code:"invalid_coupon"});
-    appliedCoupon=result;invalidateQuote();couponMessage(checkoutText("coupon_applied",{percent:result.discountPercent}),"success");
+    appliedCoupon=result;invalidateQuote();showAppliedCoupon();
   }catch(error){if(revision===couponRevision)couponMessage(localizedCheckoutError(error,"coupon_error"),"error");}
   finally{applyCouponButton.disabled=false;}
 });

@@ -1,14 +1,16 @@
-const languagePicker=document.querySelector("#language");
-if(languagePicker){
+function preferredMerchLanguage(supportedLanguages){
   const savedLanguage=localStorage.getItem("kousuke-language");
-  const supportedLanguages=new Set([...languagePicker.options].map(option=>option.value));
+  if(supportedLanguages.has(savedLanguage))return savedLanguage;
   function matchBrowserLanguage(tag){
     const parts=String(tag).toLowerCase().split("-");
     if(parts[0]==="zh")return parts.includes("hant")||(!parts.includes("hans")&&parts.some(part=>["tw","hk","mo"].includes(part)))?"zh-Hant":"zh-Hans";
     return supportedLanguages.has(parts[0])?parts[0]:null;
   }
-  const browserLanguage=(navigator.languages?.length?navigator.languages:[navigator.language]).map(matchBrowserLanguage).find(language=>supportedLanguages.has(language));
-  languagePicker.value=supportedLanguages.has(savedLanguage)?savedLanguage:browserLanguage||"en";
+  return (navigator.languages?.length?navigator.languages:[navigator.language]).map(matchBrowserLanguage).find(language=>supportedLanguages.has(language))||"en";
+}
+const languagePicker=document.querySelector("#language");
+if(languagePicker){
+  languagePicker.value=preferredMerchLanguage(new Set([...languagePicker.options].map(option=>option.value)));
   languagePicker.addEventListener("change",()=>{localStorage.setItem("kousuke-language",languagePicker.value);window.dispatchEvent(new CustomEvent("kousuke:language",{detail:{language:languagePicker.value}}))});
   queueMicrotask(()=>window.dispatchEvent(new CustomEvent("kousuke:language",{detail:{language:languagePicker.value}})));
 }
