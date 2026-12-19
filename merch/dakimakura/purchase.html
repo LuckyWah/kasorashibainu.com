@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="brand.css">
   <script src="https://js.stripe.com/v3/" defer></script>
-  <script src="purchase.js?v=2" defer></script>
+  <script src="purchase.js" defer></script>
   <script src="payments.js" defer></script>
   <script src="checkout-messages.js" defer></script>
   <script src="checkout.js" defer></script>
@@ -51,7 +51,6 @@
         <p class="cover-only-notice" data-purchase-copy="coverOnly">Cover only. Inner pillow is not included and must be purchased separately.</p>
         <div class="summary-row"><span data-purchase-copy="product">Product</span><span id="subtotal">$65</span></div>
         <div class="summary-row"><span data-purchase-copy="shipsFrom">Ships from</span><span data-purchase-copy="shippingOrigin">Tokyo, Japan</span></div>
-        <div class="summary-row"><span data-purchase-copy="madeInHongKong">Made in Hong Kong</span></div>
         <div class="summary-row"><span data-purchase-copy="shipping">Shipping</span><span id="shippingEstimate">—</span></div>
         <div class="form-field"><label for="couponCode">Coupon code</label><div class="coupon-input-group"><input id="couponCode" name="couponCode" form="checkoutForm" autocomplete="off" maxlength="40" aria-describedby="couponStatus"><button id="applyCoupon" type="button">Apply</button></div><p id="couponStatus" role="status" aria-live="polite"></p></div>
         <div class="summary-row" id="discountRow" hidden><span>Discount</span><span id="discountAmount"></span></div>

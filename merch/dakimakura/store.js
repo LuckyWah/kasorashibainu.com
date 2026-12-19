@@ -17,7 +17,15 @@ const productNoticeCopy={
   "zh-Hant":"僅含抱枕套，不含枕芯。付款前會顯示預估運費。",
   "zh-Hans":"仅含抱枕套，不含枕芯。付款前会显示预估运费。"
 };
-Object.entries(shippingOriginCopy).forEach(([lang,words])=>{Object.assign(copy[lang],words);copy[lang].shippingTitle=words.shippingOrigin;copy[lang].productNotice=productNoticeCopy[lang];});
+const manufacturingOriginCopy={
+  es:{madeIn:"Fabricado en",manufacturingOrigin:"Hong Kong"},
+  en:{madeIn:"Made in",manufacturingOrigin:"Hong Kong"},
+  ja:{madeIn:"製造地",manufacturingOrigin:"香港"},
+  ko:{madeIn:"제조지",manufacturingOrigin:"홍콩"},
+  "zh-Hant":{madeIn:"製造地",manufacturingOrigin:"香港"},
+  "zh-Hans":{madeIn:"制造地",manufacturingOrigin:"香港"}
+};
+Object.entries(shippingOriginCopy).forEach(([lang,words])=>{Object.assign(copy[lang],words,manufacturingOriginCopy[lang]);copy[lang].shippingTitle=words.shippingOrigin;copy[lang].productNotice=productNoticeCopy[lang];});
 const picker=document.querySelector("#language");
 function applyMarket(lang){const t=copy[lang]||copy.en;document.documentElement.lang=lang;picker.value=lang;document.querySelectorAll("[data-copy]").forEach(el=>{const value=el.dataset.copy==="shippingIntro"?shippingIntroCopy[lang]:t[el.dataset.copy];if(value!==undefined)el.innerHTML=value});document.title=t.productName}
 picker.addEventListener("change",e=>applyMarket(e.target.value));
